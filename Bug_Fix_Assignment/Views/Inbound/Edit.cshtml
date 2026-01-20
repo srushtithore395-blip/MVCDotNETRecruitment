@@ -1,0 +1,202 @@
+﻿@model Bug_Fix_Assignment.Models.InboundModel
+
+@{
+    ViewBag.Title = "Edit Inbound";
+}
+
+<h2>Edit Inbound Details</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-container">
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="form-row">
+            <div class="form-group col-md-6">
+                @Html.LabelFor(m => m.InboundId)
+                @Html.EditorFor(m => m.InboundId, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(m => m.InboundId, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group col-md-6">
+                @Html.LabelFor(m => m.PortCallId)
+                @Html.EditorFor(m => m.PortCallId, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(m => m.PortCallId, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group col-md-6">
+                @Html.LabelFor(m => m.VesselName)
+                @Html.EditorFor(m => m.VesselName, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(m => m.VesselName, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group col-md-6">
+                @Html.LabelFor(m => m.PortOfDischarge)
+                @Html.EditorFor(m => m.PortOfDischarge, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(m => m.PortOfDischarge, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group col-md-6">
+                @Html.LabelFor(m => m.ETA)
+                @Html.EditorFor(m => m.ETA, new { htmlAttributes = new { @class = "form-control", type = "datetime-local" } })
+                @Html.ValidationMessageFor(m => m.ETA, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group col-md-6">
+                @Html.LabelFor(m => m.RefNo)
+                @Html.EditorFor(m => m.RefNo, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(m => m.RefNo, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group col-md-6">
+                @Html.LabelFor(m => m.RcnNo)
+                @Html.EditorFor(m => m.RcnNo, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(m => m.RcnNo, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group col-md-6">
+                @Html.LabelFor(m => m.LoadPort)
+                @Html.EditorFor(m => m.LoadPort, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(m => m.LoadPort, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group col-md-6">
+                @Html.LabelFor(m => m.VoyageNo)
+                @Html.EditorFor(m => m.VoyageNo, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(m => m.VoyageNo, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group col-md-6">
+                @Html.LabelFor(m => m.LastPortOfCall)
+                @Html.EditorFor(m => m.LastPortOfCall, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(m => m.LastPortOfCall, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <!-- Contact & Master -->
+        <div class="form-row">
+            <div class="form-group col-md-6">
+                @Html.LabelFor(m => m.MasterName)
+                @Html.EditorFor(m => m.MasterName, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(m => m.MasterName, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group col-md-6">
+                @Html.LabelFor(m => m.ContactNumber)
+                @Html.EditorFor(m => m.ContactNumber, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(m => m.ContactNumber, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group col-md-6">
+                @Html.LabelFor(m => m.Email)
+                @Html.EditorFor(m => m.Email, new { htmlAttributes = new { @class = "form-control", type = "email" } })
+                @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group col-md-6">
+                @Html.LabelFor(m => m.CheckerDetails)
+                @Html.EditorFor(m => m.CheckerDetails, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(m => m.CheckerDetails, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <!-- Group remaining details -->
+        <div class="form-row">
+            <div class="form-group col-md-6">
+                @Html.LabelFor(m => m.OwnerDetails)
+                @Html.EditorFor(m => m.OwnerDetails, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(m => m.OwnerDetails, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group col-md-6">
+                @Html.LabelFor(m => m.ReceiverDetails)
+                @Html.EditorFor(m => m.ReceiverDetails, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(m => m.ReceiverDetails, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group col-md-6">
+                @Html.LabelFor(m => m.SurveyorDetails)
+                @Html.EditorFor(m => m.SurveyorDetails, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(m => m.SurveyorDetails, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group col-md-6">
+                @Html.LabelFor(m => m.ShippingDetails)
+                @Html.EditorFor(m => m.ShippingDetails, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(m => m.ShippingDetails, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group col-md-6">
+                @Html.LabelFor(m => m.LighteringOperations)
+                @Html.EditorFor(m => m.LighteringOperations, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(m => m.LighteringOperations, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group col-md-6">
+                @Html.LabelFor(m => m.StevedoreOperations)
+                @Html.EditorFor(m => m.StevedoreOperations, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(m => m.StevedoreOperations, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-row mt-3">
+            <div class="col-md-12">
+                <input type="submit" value="Save" class="btn btn-success" />
+                @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-danger ml-2" })
+            </div>
+        </div>
+    </div>
+}
+
+<style>
+    .form-container {
+        max-width: 1000px;
+        margin: auto;
+        padding: 20px;
+        background: #f8f9fa;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .form-row {
+        display: flex;
+        flex-wrap: wrap;
+        margin-bottom: 15px;
+    }
+
+    .form-group {
+        flex: 1;
+        min-width: 250px;
+        padding: 0 10px;
+    }
+
+    label {
+        font-weight: 500;
+        margin-bottom: 5px;
+    }
+
+    .btn {
+        padding: 8px 20px;
+        border-radius: 4px;
+    }
+
+    .ml-2 {
+        margin-left: 10px;
+    }
+</style>

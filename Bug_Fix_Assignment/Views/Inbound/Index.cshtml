@@ -1,0 +1,132 @@
+﻿@model IEnumerable<Bug_Fix_Assignment.Models.InboundModel>
+
+@{
+    ViewBag.Title = "Inbound List";
+}
+
+<div class="page-wrapper">
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h4>Inbound List</h4>
+        @Html.ActionLink("+", "Create", null, new { @class = "add-btn" })
+    </div>
+
+    <!-- Table -->
+    <div class="table-wrapper">
+        <table class="marks-table">
+            <thead>
+                <tr>
+                    <th style="width:120px;">Action</th>
+                    <th>Port Call ID</th>
+                    <th>ETA</th>
+                    <th>Vessel Name</th>
+                    <th>Port of Discharge</th>
+                    <th>Ref No</th>
+                    <th>RCN No</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="action-col">
+                            <a href="@Url.Action("Edit", new { id = item.InboundId })" title="Edit">✏️</a>
+                            <a href="@Url.Action("Details", new { id = item.InboundId })" title="Details">🔍</a>
+                            <a href="@Url.Action("Delete", new { id = item.InboundId })" title="Delete">🗑️</a>
+                        </td>
+                        <td>@item.PortCallId</td>
+                        <td>@item.ETA.ToString("dd-MM-yyyy HH:mm")</td>
+                        <td>@item.VesselName</td>
+                        <td>@item.PortOfDischarge</td>
+                        <td>@item.RefNo</td>
+                        <td>@item.RcnNo</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<style>
+    body {
+        background: #f4f6f9;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .page-wrapper {
+        padding: 15px;
+    }
+
+    /* Header bar */
+    .page-header {
+        background: #0b3a7a;
+        color: #fff;
+        padding: 10px 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-radius: 4px 4px 0 0;
+    }
+
+        .page-header h4 {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+    .add-btn {
+        background: #fff;
+        color: #0b3a7a;
+        padding: 4px 10px;
+        border-radius: 3px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* Table wrapper */
+    .table-wrapper {
+        background: #fff;
+        border: 1px solid #ddd;
+        border-top: none;
+    }
+
+    /* Table */
+    .marks-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .marks-table thead {
+            background: #1f4fa3;
+            color: white;
+        }
+
+        .marks-table th {
+            padding: 8px;
+            font-size: 13px;
+            text-align: left;
+        }
+
+        .marks-table td {
+            padding: 8px;
+            font-size: 13px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .marks-table tbody tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .marks-table tbody tr:hover {
+            background-color: #eef3ff;
+        }
+
+    /* Action column */
+    .action-col a {
+        margin-right: 8px;
+        text-decoration: none;
+        font-size: 14px;
+    }
+</style>
